@@ -11,6 +11,7 @@ on:
 
 permissions:
   contents: read
+  actions: write        # only to keep the schedule switched on (see the keep-alive step)
   pages: write
   id-token: write
 
@@ -20,7 +21,7 @@ concurrency:
 
 jobs:
   build:
-    runs-on: ubuntu-latest
+    runs-on: ubuntu-24.04
     timeout-minutes: 30
     steps:
       - uses: actions/checkout@11d5960a326750d5838078e36cf38b85af677262 # v4
@@ -75,9 +76,18 @@ jobs:
       - uses: actions/upload-pages-artifact@56afc609e74202658d3ffba0e8f6dda462b719fa # v3.0.1
         with:
           path: site
+      # GitHub switches off scheduled workflows in a public repository after 60 days without a
+      # commit. Re-enabling this workflow through the API resets that clock, so the demo keeps
+      # updating itself while nobody touches the code. (Same step as Waterworks Desk.)
+      - name: Keep the schedule on
+        if: always() && github.event_name == 'schedule'
+        env:
+          GH_TOKEN: ${{ github.token }}
+        run: gh api -X PUT "repos/${{ github.repository }}/actions/workflows/demo.yml/enable" || true
   deploy:
     needs: build
-    runs-on: ubuntu-latest
+    runs-on: ubuntu-24.04
+    timeout-minutes: 10
     environment:
       name: github-pages
       url: ${{ steps.deployment.outputs.page_url }}

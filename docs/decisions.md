@@ -19,3 +19,4 @@ One line per real decision and why.
 - 2026-10-17 · **"Grid demand", not "operational demand":** the figure is AEMO's dispatch TOTALDEMAND (scheduled and semi-scheduled supply), which leaves out rooftop solar and small non-scheduled generators. Underlying demand is shown separately as an approximation.
 - 2026-10-17 · **Interconnectors are shown as named directions** ("VIC → SA"), using AEMO's per-link sign convention, rather than signed numbers.
 - 2026-10-17 · **Every age on the page is computed from one clock every second,** and the demo says plainly that it's a snapshot, not live.
+- 2026-11-04 · **The demo keeps its schedule switched on, and CI runs on a pinned Ubuntu 24.04 image.** GitHub disables scheduled workflows after 60 days without a commit, and `ubuntu-latest` began moving to Ubuntu 26 in October 2026; either would have stopped the demo updating without warning.
