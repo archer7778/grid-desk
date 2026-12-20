@@ -21,7 +21,7 @@ concurrency:
 jobs:
   build:
     runs-on: ubuntu-24.04
-    timeout-minutes: 30
+    timeout-minutes: 45   # a full day of catch-up is ~576 files at 2 s apart
     permissions:
       contents: read
       actions: write    # only to keep the schedule switched on (see the keep-alive step)
