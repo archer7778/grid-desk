@@ -5,7 +5,7 @@ db = "demo/griddesk.db"
 [sources]
 history_days = 400       # a year of history for the growth estimate
 history_per_run = 3      # archived days per run (about 6 MB each)
-max_files_per_run = 72   # runs are ~30 min apart but GitHub can be late: catch up up to 6 hours
+max_files_per_run = 288  # runs should be ~30 min apart but GitHub often runs them hours late: catch up a full day per run
 
 [notify]
 summary_hour = -1        # no phone summary from the demo
